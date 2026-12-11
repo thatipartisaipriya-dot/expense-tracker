@@ -1,6 +1,6 @@
-# Campus Desk — Student Management System
+# Moneywise — Expense Tracker
 
-A full-stack student directory with a responsive browser interface, REST API, and persistent SQLite database.
+A full-stack income and expense tracker with personal accounts, protected financial records, SQLite storage, monthly summaries, and a six-month report chart.
 
 ## Requirements
 - Node.js 18 or newer
@@ -8,25 +8,30 @@ A full-stack student directory with a responsive browser interface, REST API, an
 
 ## Run locally
 1. Open a terminal in this folder.
-2. Install dependencies: `npm install`
+2. Install packages: `npm install`
 3. Start the app: `npm start`
-4. Visit [http://localhost:3000](http://localhost:3000).
+4. Open [http://localhost:3000](http://localhost:3000) and create an account.
 
-The SQLite database (`students.db`) is created beside `server.js` on first launch, and records persist between restarts.
+The app creates `finance.db` automatically. Transactions are private to the signed-in account. Sign-in sessions reset when you stop the local server. Amounts are displayed in Indian rupees (INR).
 
 ## Features
-- Add, view, edit, search, and delete students.
-- Input validation and duplicate email detection.
-- Summary cards for total students, courses, and study years.
-- Responsive layout and modal form.
+- Account registration, sign-in, and sign-out with bcrypt password hashes and server-side sessions.
+- Add, edit, and delete income and expense records with categories, dates, and decimal amounts.
+- Monthly income, expense, and net summaries; six-month report chart; recent activity list.
+- Responsive dashboard and validation for account and transaction input.
 
 ## API
-| Method | Endpoint | Description |
+| Method | Endpoint | Access |
 | --- | --- | --- |
-| GET | `/api/students` | List students, optionally search using `?q=` |
-| GET | `/api/students/:id` | Get one student |
-| POST | `/api/students` | Add a student |
-| PUT | `/api/students/:id` | Update a student |
-| DELETE | `/api/students/:id` | Delete a student |
+| POST | `/api/auth/register` | Create account and sign in |
+| POST | `/api/auth/login` | Sign in |
+| POST | `/api/auth/logout` | Sign out |
+| GET | `/api/auth/me` | Current account |
+| GET | `/api/transactions` | List own transactions |
+| POST | `/api/transactions` | Add a transaction |
+| PUT | `/api/transactions/:id` | Update own transaction |
+| DELETE | `/api/transactions/:id` | Delete own transaction |
+| GET | `/api/summary?month=YYYY-MM` | Monthly totals and report data |
 
-Student fields: `name`, `email`, `course`, and `year` (integer 1–8).
+For a public deployment, set a strong random `SESSION_SECRET`, serve the site over HTTPS, and configure trusted proxy settings as needed. The included fallback secret is only suitable for local development; do not use real financial information on a public deployment without reviewing its security and hosting setup.
+
